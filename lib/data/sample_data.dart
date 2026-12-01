@@ -8,8 +8,11 @@ class AppData {
   static const String demoUsername = 'admin';
   static const String demoPassword = 'erc2026';
 
+  // Ignores extra spaces and capital letters in the username,
+  // so "Admin " still works.
   static bool checkLogin(String username, String password) {
-    return username.trim() == demoUsername && password == demoPassword;
+    return username.trim().toLowerCase() == demoUsername &&
+        password.trim() == demoPassword;
   }
 
   // ---------- Sample data ----------
