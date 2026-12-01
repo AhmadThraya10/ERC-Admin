@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../data/sample_data.dart';
 import '../theme.dart';
 import '../widgets/erc_logo.dart';
+import '../widgets/status_badge.dart';
 import 'dashboard_screen.dart';
 
 // Screen 1: demo login with one hardcoded account (see AppData).
@@ -70,6 +71,18 @@ class _LoginScreenState extends State<LoginScreen> {
                 const Text(
                   'Paramedic management · Lebanon',
                   style: TextStyle(fontSize: 14, color: AppColors.textGrey),
+                ),
+                const SizedBox(height: 16),
+                // Real ERC figures, from the Lebanese Succour Association website
+                const Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    StatusBadge(label: '400 members', color: AppColors.red),
+                    StatusBadge(label: '46 vehicles', color: AppColors.red),
+                    StatusBadge(label: '16,000+ missions a year', color: AppColors.red),
+                  ],
                 ),
                 const SizedBox(height: 32),
 

@@ -37,7 +37,7 @@ class AppData {
       emergencyContact: 'Mother · +961 70 000 201',
       shiftDays: [1, 3, 5],
       certifications: [
-        Certification(name: 'CPR', expiryDate: daysFromToday(12)),
+        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(12)),
         Certification(name: 'First Aid', expiryDate: daysFromToday(210)),
       ],
       missionsThisMonth: 18,
@@ -55,7 +55,7 @@ class AppData {
       emergencyContact: 'Father · +961 70 000 202',
       shiftDays: [2, 4, 6],
       certifications: [
-        Certification(name: 'CPR', expiryDate: daysFromToday(150)),
+        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(150)),
         Certification(name: 'First Aid', expiryDate: daysFromToday(95)),
       ],
       missionsThisMonth: 11,
@@ -72,7 +72,7 @@ class AppData {
       emergencyContact: 'Father · +961 70 000 203',
       shiftDays: [1, 2, 3],
       certifications: [
-        Certification(name: 'CPR', expiryDate: daysFromToday(80)),
+        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(80)),
         Certification(name: 'First Aid', expiryDate: daysFromToday(-5)),
       ],
       missionsThisMonth: 24,
@@ -90,7 +90,7 @@ class AppData {
       emergencyContact: 'Brother · +961 70 000 204',
       shiftDays: [3, 4, 7],
       certifications: [
-        Certification(name: 'CPR', expiryDate: daysFromToday(300)),
+        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(300)),
         Certification(name: 'First Aid', expiryDate: daysFromToday(120)),
       ],
       missionsThisMonth: 15,
@@ -107,7 +107,7 @@ class AppData {
       emergencyContact: 'Mother · +961 70 000 205',
       shiftDays: [5, 6, 7],
       certifications: [
-        Certification(name: 'CPR', expiryDate: daysFromToday(25)),
+        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(25)),
         Certification(name: 'First Aid', expiryDate: daysFromToday(180)),
       ],
       missionsThisMonth: 7,
@@ -125,7 +125,7 @@ class AppData {
       emergencyContact: 'Sister · +961 70 000 206',
       shiftDays: [1, 4, 6],
       certifications: [
-        Certification(name: 'CPR', expiryDate: daysFromToday(240)),
+        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(240)),
         Certification(name: 'First Aid', expiryDate: daysFromToday(60)),
       ],
       missionsThisMonth: 20,
@@ -142,7 +142,7 @@ class AppData {
       emergencyContact: 'Father · +961 70 000 207',
       shiftDays: [2, 5],
       certifications: [
-        Certification(name: 'CPR', expiryDate: daysFromToday(-40)),
+        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(-40)),
         Certification(name: 'First Aid', expiryDate: daysFromToday(140)),
       ],
       missionsThisMonth: 9,
@@ -159,7 +159,7 @@ class AppData {
       emergencyContact: 'Brother · +961 70 000 208',
       shiftDays: [1, 3, 6],
       certifications: [
-        Certification(name: 'CPR', expiryDate: daysFromToday(190)),
+        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(190)),
         Certification(name: 'First Aid', expiryDate: daysFromToday(270)),
       ],
       missionsThisMonth: 16,
@@ -177,7 +177,7 @@ class AppData {
       emergencyContact: 'Mother · +961 70 000 209',
       shiftDays: [4, 5, 7],
       certifications: [
-        Certification(name: 'CPR', expiryDate: daysFromToday(110)),
+        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(110)),
         Certification(name: 'First Aid', expiryDate: daysFromToday(330)),
       ],
       missionsThisMonth: 6,
