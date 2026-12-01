@@ -2,7 +2,8 @@ import '../models/paramedic.dart';
 
 // AppData holds all the app's data in memory, plus the logic that reads
 // and changes it. There is no database: everything resets when the app
-// restarts. All names, phone numbers and details below are made up.
+// restarts. The names are our team and classmates; every other detail
+// below (ages, blood types, phone numbers, certificates) is made up.
 class AppData {
   // ---------- Demo login (not real security) ----------
   static const String demoUsername = 'admin';
@@ -26,11 +27,11 @@ class AppData {
   static final List<Paramedic> paramedics = [
     Paramedic(
       id: 'P01',
-      name: 'Karim Haddad',
+      name: 'Abd al-Rahman Yassin',
       age: 29,
       bloodType: 'O+',
       rank: rankParamedic,
-      centre: 'Beirut',
+      centre: 'Tripoli',
       ambulance: 'Ambulance 1',
       phone: '+961 70 000 101',
       emergencyContact: 'Mother · +961 70 000 201',
@@ -44,11 +45,11 @@ class AppData {
     ),
     Paramedic(
       id: 'P02',
-      name: 'Lina Mansour',
+      name: 'Ahmad Thraya',
       age: 25,
       bloodType: 'A+',
       rank: rankAssistant,
-      centre: 'Beirut',
+      centre: 'Tripoli',
       ambulance: 'Ambulance 2',
       phone: '+961 70 000 102',
       emergencyContact: 'Father · +961 70 000 202',
@@ -61,14 +62,14 @@ class AppData {
     ),
     Paramedic(
       id: 'P03',
-      name: 'Omar Khoury',
+      name: 'Assem Al-Mograbi',
       age: 34,
       bloodType: 'B+',
       rank: rankParamedic,
-      centre: 'Tripoli',
+      centre: 'Qalamoun',
       ambulance: 'Ambulance 3',
       phone: '+961 70 000 103',
-      emergencyContact: 'Wife · +961 70 000 203',
+      emergencyContact: 'Father · +961 70 000 203',
       shiftDays: [1, 2, 3],
       certifications: [
         Certification(name: 'CPR', expiryDate: daysFromToday(80)),
@@ -79,7 +80,7 @@ class AppData {
     ),
     Paramedic(
       id: 'P04',
-      name: 'Rana Saleh',
+      name: 'Yusuf Al-Khatib',
       age: 27,
       bloodType: 'AB+',
       rank: rankParamedic,
@@ -96,12 +97,12 @@ class AppData {
     ),
     Paramedic(
       id: 'P05',
-      name: 'Hadi Nasser',
+      name: 'Yusuf Faraj',
       age: 22,
       bloodType: 'O-',
       rank: rankAssistant,
-      centre: 'Tripoli',
-      ambulance: 'Ambulance 3',
+      centre: 'Dinniyeh',
+      ambulance: 'Ambulance 5',
       phone: '+961 70 000 105',
       emergencyContact: 'Mother · +961 70 000 205',
       shiftDays: [5, 6, 7],
@@ -114,12 +115,12 @@ class AppData {
     ),
     Paramedic(
       id: 'P06',
-      name: 'Maya Fares',
+      name: 'Abd al-Rahman Hajar',
       age: 31,
       bloodType: 'A-',
       rank: rankParamedic,
-      centre: 'Zahle',
-      ambulance: 'Ambulance 5',
+      centre: 'Bar Elias',
+      ambulance: 'Ambulance 6',
       phone: '+961 70 000 106',
       emergencyContact: 'Sister · +961 70 000 206',
       shiftDays: [1, 4, 6],
@@ -131,12 +132,12 @@ class AppData {
     ),
     Paramedic(
       id: 'P07',
-      name: 'Ziad Abboud',
+      name: 'Jomaa Al-Azanki',
       age: 24,
       bloodType: 'B-',
       rank: rankAssistant,
-      centre: 'Saida',
-      ambulance: 'Ambulance 4',
+      centre: 'Arsal',
+      ambulance: 'Ambulance 7',
       phone: '+961 70 000 107',
       emergencyContact: 'Father · +961 70 000 207',
       shiftDays: [2, 5],
@@ -148,14 +149,14 @@ class AppData {
     ),
     Paramedic(
       id: 'P08',
-      name: 'Nour Hamdan',
+      name: 'Mohammad Hamoud',
       age: 28,
       bloodType: 'O+',
       rank: rankParamedic,
-      centre: 'Tyre',
-      ambulance: 'Ambulance 6',
+      centre: 'Akkar',
+      ambulance: 'Ambulance 8',
       phone: '+961 70 000 108',
-      emergencyContact: 'Husband · +961 70 000 208',
+      emergencyContact: 'Brother · +961 70 000 208',
       shiftDays: [1, 3, 6],
       certifications: [
         Certification(name: 'CPR', expiryDate: daysFromToday(190)),
@@ -166,12 +167,12 @@ class AppData {
     ),
     Paramedic(
       id: 'P09',
-      name: 'Sami Rizk',
+      name: 'Soki Al-Mograbi',
       age: 26,
       bloodType: 'A+',
       rank: rankAssistant,
-      centre: 'Jbeil',
-      ambulance: 'Ambulance 7',
+      centre: 'West Bekaa',
+      ambulance: 'Ambulance 9',
       phone: '+961 70 000 109',
       emergencyContact: 'Mother · +961 70 000 209',
       shiftDays: [4, 5, 7],
@@ -185,19 +186,19 @@ class AppData {
 
   static final List<LeaveRequest> leaveRequests = [
     LeaveRequest(
-      paramedic: paramedics[1], // Lina
+      paramedic: paramedics[1], // Ahmad Thraya
       date: daysFromToday(3),
       days: 1,
       reason: 'Family event',
     ),
     LeaveRequest(
-      paramedic: paramedics[2], // Omar
+      paramedic: paramedics[2], // Assem Al-Mograbi
       date: daysFromToday(7),
       days: 2,
       reason: 'Medical appointment',
     ),
     LeaveRequest(
-      paramedic: paramedics[5], // Maya
+      paramedic: paramedics[5], // Abd al-Rahman Hajar
       date: daysFromToday(10),
       days: 1,
       reason: 'University exam',

@@ -56,7 +56,7 @@ class _LoginScreenState extends State<LoginScreen> {
             padding: const EdgeInsets.all(24),
             child: Column(
               children: [
-                const ErcLogo(),
+                const ErcLogo(size: 130),
                 const SizedBox(height: 16),
                 const Text(
                   'ERC Admin',
@@ -68,13 +68,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 4),
                 const Text(
-                  'جهاز الطوارئ والإغاثة',
-                  style: TextStyle(fontSize: 16, color: AppColors.textGrey),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  'Emergency and Relief Corps · Lebanon',
-                  style: TextStyle(fontSize: 13, color: AppColors.textGrey),
+                  'Paramedic management · Lebanon',
+                  style: TextStyle(fontSize: 14, color: AppColors.textGrey),
                 ),
                 const SizedBox(height: 32),
 

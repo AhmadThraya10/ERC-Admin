@@ -44,7 +44,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       appBar: AppBar(
         title: const Row(
           children: [
-            ErcLogo(size: 32),
+            ErcLogo(size: 36),
             SizedBox(width: 10),
             Text('ERC Admin'),
           ],

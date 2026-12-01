@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import '../theme.dart';
 
-// A simple red circle with a medical icon.
-// (We don't use ERC's official logo image.)
+// The official ERC logo (assets/images/erc_logo.webp), used with ERC's permission.
 class ErcLogo extends StatelessWidget {
   final double size;
 
@@ -10,14 +8,10 @@ class ErcLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Image.asset(
+      'assets/images/erc_logo.webp',
       width: size,
       height: size,
-      decoration: const BoxDecoration(
-        color: AppColors.red,
-        shape: BoxShape.circle,
-      ),
-      child: Icon(Icons.local_hospital, color: Colors.white, size: size * 0.55),
     );
   }
 }

@@ -50,8 +50,12 @@ This is a **demo login, not real security**. The account is written in the code
 
 ## Data
 
-- **All data is fictional.** The names, phone numbers and details are made up
-  and do not belong to real ERC staff.
+- **The data is test data.** The names are our team and classmates; their ages,
+  blood types, phone numbers, certificates and missions are made up.
+- The centres (Tripoli, Qalamoun, Dinniyeh, Akkar, Arsal, Bar Elias, West Bekaa,
+  Saida) are real ERC centres, taken from the
+  [Lebanese Succour Association website](https://lsa-lb.org/?page_id=2657).
+- The ERC name and logo are used with ERC's permission.
 - There is **no database** (as required for Project 1). The data is kept in memory
   in `lib/data/sample_data.dart` and resets when the app restarts.
 - Certificate expiry dates are set relative to today, so the alerts always show.

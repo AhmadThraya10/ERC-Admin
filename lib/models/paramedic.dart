@@ -97,10 +97,12 @@ class Paramedic {
 
   bool get isAssistant => rank == rankAssistant;
 
-  // First letter of the first and last name, e.g. "Karim Haddad" -> "KH".
+  // First letter of the first and last name, e.g. "Ahmad Thraya" -> "AT".
+  // "Al-" is skipped, so "Assem Al-Mograbi" -> "AM".
   String get initials {
     final parts = name.split(' ');
-    return parts.first[0] + parts.last[0];
+    final lastName = parts.last.replaceFirst('Al-', '');
+    return (parts.first[0] + lastName[0]).toUpperCase();
   }
 }
 
