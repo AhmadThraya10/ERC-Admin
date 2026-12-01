@@ -8,10 +8,14 @@ class ErcLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/images/erc_logo.webp',
-      width: size,
-      height: size,
+    // ClipOval cuts the image's white square corners, leaving the round logo.
+    return ClipOval(
+      child: Image.asset(
+        'assets/images/erc_logo.webp',
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+      ),
     );
   }
 }

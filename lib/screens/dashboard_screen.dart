@@ -163,10 +163,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
             : AppColors.orange,
       ),
       title: Text(
-        '${alert.paramedic.name} · ${alert.certification.name}',
+        alert.paramedic.name,
         style: const TextStyle(fontWeight: FontWeight.w500),
       ),
-      subtitle: Text(alert.certification.statusText),
+      subtitle: Text(
+        '${alert.certification.name} · ${alert.certification.statusText}',
+      ),
       trailing: certBadge(alert.certification.status),
     );
   }

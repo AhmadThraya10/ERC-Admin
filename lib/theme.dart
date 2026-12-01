@@ -23,6 +23,7 @@ const double cornerRadius = 14;
 ThemeData buildAppTheme() {
   return ThemeData(
     useMaterial3: true,
+    fontFamily: 'Roboto', // Android's standard font
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.red,
       primary: AppColors.red,
@@ -37,6 +38,7 @@ ThemeData buildAppTheme() {
       elevation: 0,
       scrolledUnderElevation: 0,
       titleTextStyle: TextStyle(
+        fontFamily: 'Roboto',
         color: AppColors.textDark,
         fontSize: 20,
         fontWeight: FontWeight.w600,
@@ -83,7 +85,11 @@ ThemeData buildAppTheme() {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
-        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        textStyle: const TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     ),
   );
