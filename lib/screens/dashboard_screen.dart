@@ -20,17 +20,18 @@ class DashboardScreen extends StatefulWidget {
 
 class _DashboardScreenState extends State<DashboardScreen> {
   Future<void> openScreen(Widget screen) async {
-    await Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => screen),
-    );
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
     if (mounted) setState(() {});
   }
 
-  void logout() {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const LoginScreen()),
+  Widget stat(IconData icon, int value, String label, [Color? color]) {
+    return Expanded(
+      child: StatCard(
+        icon: icon,
+        value: '$value',
+        label: label,
+        color: color ?? AppColors.textDark,
+      ),
     );
   }
 
@@ -46,8 +47,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
-            tooltip: 'Log out',
-            onPressed: logout,
+            onPressed: () => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const LoginScreen()),
+            ),
           ),
         ],
       ),
@@ -58,171 +61,105 @@ class _DashboardScreenState extends State<DashboardScreen> {
             'Welcome back, Admin',
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: 4),
-          Text(
-            'Today · ${formatDate(today())}',
-            style: const TextStyle(color: AppColors.textGrey),
-          ),
           const SizedBox(height: 16),
-
           Row(
             children: [
-              Expanded(
-                child: StatCard(
-                  icon: Icons.groups_outlined,
-                  value: '${AppData.totalParamedics()}',
-                  label: 'Total paramedics',
-                ),
+              stat(
+                Icons.groups_outlined,
+                AppData.totalParamedics(),
+                'Total paramedics',
               ),
               const SizedBox(width: 12),
-              Expanded(
-                child: StatCard(
-                  icon: Icons.medical_services_outlined,
-                  value: '${AppData.onDutyCount()}',
-                  label: 'On duty now',
-                  color: AppColors.green,
-                ),
+              stat(
+                Icons.medical_services_outlined,
+                AppData.onDutyCount(),
+                'On duty now',
+                AppColors.green,
               ),
             ],
           ),
           const SizedBox(height: 12),
           Row(
             children: [
-              Expanded(
-                child: StatCard(
-                  icon: Icons.local_shipping_outlined,
-                  value: '${AppData.totalMissions()}',
-                  label: 'Missions this month',
-                ),
+              stat(
+                Icons.local_shipping_outlined,
+                AppData.totalMissions(),
+                'Missions this month',
               ),
               const SizedBox(width: 12),
-              Expanded(
-                child: StatCard(
-                  icon: Icons.warning_amber_rounded,
-                  value: '${alerts.length}',
-                  label: 'Alerts',
-                  color: AppColors.red,
-                ),
+              stat(
+                Icons.warning_amber_rounded,
+                alerts.length,
+                'Alerts',
+                AppColors.red,
               ),
             ],
           ),
 
           const SectionTitle(title: 'Certification alerts'),
-          if (alerts.isEmpty)
-            const Card(
-              child: ListTile(
-                leading: Icon(
-                  Icons.check_circle_outline,
-                  color: AppColors.green,
-                ),
-                title: Text('All certifications are valid'),
-              ),
-            )
-          else
-            Card(
-              child: Column(
-                children: [for (final alert in alerts) buildAlertRow(alert)],
-              ),
+          Card(
+            child: Column(
+              children: [
+                for (final alert in alerts)
+                  ListTile(
+                    onTap: () =>
+                        openScreen(ProfileScreen(paramedic: alert.paramedic)),
+                    title: Text(alert.paramedic.name),
+                    subtitle: Text(
+                      '${alert.certification.name} · ${alert.certification.statusText}',
+                    ),
+                    trailing: certBadge(alert.certification.status),
+                  ),
+              ],
             ),
-
-          SectionTitle(
-            title: 'Leave requests (${AppData.pendingLeaveCount()} waiting)',
           ),
-          for (final request in AppData.leaveRequests) buildLeaveCard(request),
+
+          const SectionTitle(title: 'Leave requests'),
+          Card(
+            child: Column(
+              children: [
+                for (final request in AppData.leaveRequests)
+                  ListTile(
+                    title: Text(request.paramedic.name),
+                    subtitle: Text(
+                      '${formatDate(request.date)} · ${request.reason}',
+                    ),
+                    trailing: request.status != LeaveStatus.pending
+                        ? leaveBadge(request.status)
+                        : Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                icon: const Icon(
+                                  Icons.close,
+                                  color: AppColors.red,
+                                ),
+                                onPressed: () => setState(
+                                  () => AppData.rejectLeave(request),
+                                ),
+                              ),
+                              IconButton(
+                                icon: const Icon(
+                                  Icons.check,
+                                  color: AppColors.green,
+                                ),
+                                onPressed: () => setState(
+                                  () => AppData.approveLeave(request),
+                                ),
+                              ),
+                            ],
+                          ),
+                  ),
+              ],
+            ),
+          ),
 
           const SizedBox(height: 24),
-          ElevatedButton.icon(
+          ElevatedButton(
             onPressed: () => openScreen(const ParamedicsScreen()),
-            icon: const Icon(Icons.people_alt_outlined),
-            label: const Text('View all paramedics'),
+            child: const Text('View all paramedics'),
           ),
-          const SizedBox(height: 8),
         ],
-      ),
-    );
-  }
-
-  Widget buildAlertRow(CertAlert alert) {
-    return ListTile(
-      onTap: () => openScreen(ProfileScreen(paramedic: alert.paramedic)),
-      leading: Icon(
-        Icons.badge_outlined,
-        color: alert.certification.status == CertStatus.expired
-            ? AppColors.red
-            : AppColors.orange,
-      ),
-      title: Text(
-        alert.paramedic.name,
-        style: const TextStyle(fontWeight: FontWeight.w500),
-      ),
-      subtitle: Text(
-        '${alert.certification.name} · ${alert.certification.statusText}',
-      ),
-      trailing: certBadge(alert.certification.status),
-    );
-  }
-
-  Widget buildLeaveCard(LeaveRequest request) {
-    final daysText = request.days == 1 ? '1 day' : '${request.days} days';
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      request.paramedic.name,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  leaveBadge(request.status),
-                ],
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '${formatDate(request.date)} · $daysText · ${request.reason}',
-                style: const TextStyle(color: AppColors.textGrey),
-              ),
-
-              if (request.status == LeaveStatus.pending) ...[
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () {
-                          setState(() => AppData.rejectLeave(request));
-                        },
-                        child: const Text('Reject'),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.green,
-                        ),
-                        onPressed: () {
-                          setState(() => AppData.approveLeave(request));
-                        },
-                        child: const Text('Approve'),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ],
-          ),
-        ),
       ),
     );
   }
