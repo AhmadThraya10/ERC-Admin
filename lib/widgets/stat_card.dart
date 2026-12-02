@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../theme.dart';
 
-// A card with an icon, a big number and a label, e.g. "9 / Total paramedics".
 class StatCard extends StatelessWidget {
   final IconData icon;
   final String value;
@@ -24,7 +24,6 @@ class StatCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Icon inside a light circle
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(

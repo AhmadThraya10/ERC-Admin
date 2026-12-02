@@ -5,12 +5,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  // ---------- Logic tests (no screens) ----------
-
   test('certificate status depends on days left', () {
-    final expired = Certification(name: 'CPR', expiryDate: AppData.daysFromToday(-1));
-    final soon = Certification(name: 'CPR', expiryDate: AppData.daysFromToday(10));
-    final valid = Certification(name: 'CPR', expiryDate: AppData.daysFromToday(90));
+    final expired = Certification(
+      name: 'CPR',
+      expiryDate: AppData.daysFromToday(-1),
+    );
+    final soon = Certification(
+      name: 'CPR',
+      expiryDate: AppData.daysFromToday(10),
+    );
+    final valid = Certification(
+      name: 'CPR',
+      expiryDate: AppData.daysFromToday(90),
+    );
 
     expect(expired.status, CertStatus.expired);
     expect(soon.status, CertStatus.expiringSoon);
@@ -18,12 +25,16 @@ void main() {
   });
 
   test('filters and search', () {
-    expect(AppData.searchParamedics('', 'All').length, AppData.totalParamedics());
-    expect(AppData.searchParamedics('', 'On duty').length, AppData.onDutyCount());
+    expect(
+      AppData.searchParamedics('', 'All').length,
+      AppData.totalParamedics(),
+    );
+    expect(
+      AppData.searchParamedics('', 'On duty').length,
+      AppData.onDutyCount(),
+    );
     expect(AppData.searchParamedics('tripoli', 'All').length, 2);
   });
-
-  // ---------- Screen tests ----------
 
   testWidgets('wrong login shows an error', (tester) async {
     await tester.pumpWidget(const ErcAdminApp());

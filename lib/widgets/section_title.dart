@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../theme.dart';
 
-// A heading above a group of cards, e.g. "Certification alerts".
 class SectionTitle extends StatelessWidget {
   final String title;
 

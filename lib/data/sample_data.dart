@@ -1,25 +1,14 @@
 import '../models/paramedic.dart';
 
-// AppData holds all the app's data in memory, plus the logic that reads
-// and changes it. There is no database: everything resets when the app
-// restarts. The names are our team and classmates; every other detail
-// below (ages, blood types, phone numbers, certificates) is made up.
 class AppData {
-  // ---------- Demo login (not real security) ----------
   static const String demoUsername = 'admin';
   static const String demoPassword = 'erc2026';
 
-  // Ignores extra spaces and capital letters in the username,
-  // so "Admin " still works.
   static bool checkLogin(String username, String password) {
     return username.trim().toLowerCase() == demoUsername &&
         password.trim() == demoPassword;
   }
 
-  // ---------- Sample data ----------
-
-  // A date a number of days away from today (negative = in the past).
-  // Using this keeps the alerts working whatever day the app is run.
   static DateTime daysFromToday(int days) {
     return today().add(Duration(days: days));
   }
@@ -37,7 +26,10 @@ class AppData {
       emergencyContact: 'Mother · +961 70 000 201',
       shiftDays: [1, 3, 5],
       certifications: [
-        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(12)),
+        Certification(
+          name: 'Basic Life Support',
+          expiryDate: daysFromToday(12),
+        ),
         Certification(name: 'First Aid', expiryDate: daysFromToday(210)),
       ],
       missionsThisMonth: 18,
@@ -55,7 +47,10 @@ class AppData {
       emergencyContact: 'Father · +961 70 000 202',
       shiftDays: [2, 4, 6],
       certifications: [
-        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(150)),
+        Certification(
+          name: 'Basic Life Support',
+          expiryDate: daysFromToday(150),
+        ),
         Certification(name: 'First Aid', expiryDate: daysFromToday(95)),
       ],
       missionsThisMonth: 11,
@@ -72,7 +67,10 @@ class AppData {
       emergencyContact: 'Father · +961 70 000 203',
       shiftDays: [1, 2, 3],
       certifications: [
-        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(80)),
+        Certification(
+          name: 'Basic Life Support',
+          expiryDate: daysFromToday(80),
+        ),
         Certification(name: 'First Aid', expiryDate: daysFromToday(-5)),
       ],
       missionsThisMonth: 24,
@@ -90,7 +88,10 @@ class AppData {
       emergencyContact: 'Brother · +961 70 000 204',
       shiftDays: [3, 4, 7],
       certifications: [
-        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(300)),
+        Certification(
+          name: 'Basic Life Support',
+          expiryDate: daysFromToday(300),
+        ),
         Certification(name: 'First Aid', expiryDate: daysFromToday(120)),
       ],
       missionsThisMonth: 15,
@@ -107,7 +108,10 @@ class AppData {
       emergencyContact: 'Mother · +961 70 000 205',
       shiftDays: [5, 6, 7],
       certifications: [
-        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(25)),
+        Certification(
+          name: 'Basic Life Support',
+          expiryDate: daysFromToday(25),
+        ),
         Certification(name: 'First Aid', expiryDate: daysFromToday(180)),
       ],
       missionsThisMonth: 7,
@@ -125,7 +129,10 @@ class AppData {
       emergencyContact: 'Sister · +961 70 000 206',
       shiftDays: [1, 4, 6],
       certifications: [
-        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(240)),
+        Certification(
+          name: 'Basic Life Support',
+          expiryDate: daysFromToday(240),
+        ),
         Certification(name: 'First Aid', expiryDate: daysFromToday(60)),
       ],
       missionsThisMonth: 20,
@@ -142,7 +149,10 @@ class AppData {
       emergencyContact: 'Father · +961 70 000 207',
       shiftDays: [2, 5],
       certifications: [
-        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(-40)),
+        Certification(
+          name: 'Basic Life Support',
+          expiryDate: daysFromToday(-40),
+        ),
         Certification(name: 'First Aid', expiryDate: daysFromToday(140)),
       ],
       missionsThisMonth: 9,
@@ -159,7 +169,10 @@ class AppData {
       emergencyContact: 'Brother · +961 70 000 208',
       shiftDays: [1, 3, 6],
       certifications: [
-        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(190)),
+        Certification(
+          name: 'Basic Life Support',
+          expiryDate: daysFromToday(190),
+        ),
         Certification(name: 'First Aid', expiryDate: daysFromToday(270)),
       ],
       missionsThisMonth: 16,
@@ -177,7 +190,10 @@ class AppData {
       emergencyContact: 'Mother · +961 70 000 209',
       shiftDays: [4, 5, 7],
       certifications: [
-        Certification(name: 'Basic Life Support', expiryDate: daysFromToday(110)),
+        Certification(
+          name: 'Basic Life Support',
+          expiryDate: daysFromToday(110),
+        ),
         Certification(name: 'First Aid', expiryDate: daysFromToday(330)),
       ],
       missionsThisMonth: 6,
@@ -186,26 +202,24 @@ class AppData {
 
   static final List<LeaveRequest> leaveRequests = [
     LeaveRequest(
-      paramedic: paramedics[1], // Ahmad Thraya
+      paramedic: paramedics[1],
       date: daysFromToday(3),
       days: 1,
       reason: 'Family event',
     ),
     LeaveRequest(
-      paramedic: paramedics[2], // Assem Al-Mograbi
+      paramedic: paramedics[2],
       date: daysFromToday(7),
       days: 2,
       reason: 'Medical appointment',
     ),
     LeaveRequest(
-      paramedic: paramedics[5], // Abd al-Rahman Hajar
+      paramedic: paramedics[5],
       date: daysFromToday(10),
       days: 1,
       reason: 'University exam',
     ),
   ];
-
-  // ---------- Dashboard numbers ----------
 
   static int totalParamedics() {
     return paramedics.length;
@@ -227,8 +241,6 @@ class AppData {
     return total;
   }
 
-  // Every certificate that is expired or expires within 30 days,
-  // with the most urgent one first.
   static List<CertAlert> certificationAlerts() {
     final List<CertAlert> alerts = [];
     for (final p in paramedics) {
@@ -238,8 +250,9 @@ class AppData {
         }
       }
     }
-    alerts.sort((a, b) =>
-        a.certification.daysLeft.compareTo(b.certification.daysLeft));
+    alerts.sort(
+      (a, b) => a.certification.daysLeft.compareTo(b.certification.daysLeft),
+    );
     return alerts;
   }
 
@@ -251,22 +264,22 @@ class AppData {
     return count;
   }
 
-  // Leave requests of one paramedic (shown on their profile).
   static List<LeaveRequest> leaveRequestsFor(Paramedic paramedic) {
     return leaveRequests.where((r) => r.paramedic == paramedic).toList();
   }
 
-  // ---------- Search and filters ----------
+  static const List<String> filters = [
+    'All',
+    'Paramedic',
+    'Assistant',
+    'On duty',
+  ];
 
-  // The filter chips shown on the paramedics list.
-  static const List<String> filters = ['All', 'Paramedic', 'Assistant', 'On duty'];
-
-  // Keeps the paramedics whose name or centre contains the search text
-  // and who match the selected filter chip.
   static List<Paramedic> searchParamedics(String query, String filter) {
     final text = query.trim().toLowerCase();
     return paramedics.where((p) {
-      final matchesText = p.name.toLowerCase().contains(text) ||
+      final matchesText =
+          p.name.toLowerCase().contains(text) ||
           p.centre.toLowerCase().contains(text);
 
       bool matchesFilter = true;
@@ -278,9 +291,6 @@ class AppData {
     }).toList();
   }
 
-  // ---------- Actions ----------
-
-  // Check in if off duty, check out if on duty.
   static void toggleDuty(Paramedic paramedic) {
     paramedic.isOnDuty = !paramedic.isOnDuty;
   }

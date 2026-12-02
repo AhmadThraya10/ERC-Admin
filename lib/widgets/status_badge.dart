@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../models/paramedic.dart';
 import '../theme.dart';
 
-// A small rounded label with a colored background, e.g. "Expired".
 class StatusBadge extends StatelessWidget {
   final String label;
   final Color color;
@@ -14,7 +14,7 @@ class StatusBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12), // light version of the color
+        color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
@@ -29,7 +29,6 @@ class StatusBadge extends StatelessWidget {
   }
 }
 
-// Badge for a certificate: green, orange or red.
 StatusBadge certBadge(CertStatus status) {
   if (status == CertStatus.expired) {
     return const StatusBadge(label: 'Expired', color: AppColors.red);
@@ -40,7 +39,6 @@ StatusBadge certBadge(CertStatus status) {
   }
 }
 
-// Badge for a leave request.
 StatusBadge leaveBadge(LeaveStatus status) {
   if (status == LeaveStatus.approved) {
     return const StatusBadge(label: 'Approved', color: AppColors.green);
@@ -51,7 +49,6 @@ StatusBadge leaveBadge(LeaveStatus status) {
   }
 }
 
-// Badge showing if a paramedic is on duty.
 StatusBadge dutyBadge(bool isOnDuty) {
   if (isOnDuty) {
     return const StatusBadge(label: 'On duty', color: AppColors.green);

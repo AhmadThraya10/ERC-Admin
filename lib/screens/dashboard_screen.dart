@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../data/sample_data.dart';
 import '../models/paramedic.dart';
 import '../theme.dart';
@@ -10,7 +11,6 @@ import 'login_screen.dart';
 import 'paramedics_screen.dart';
 import 'profile_screen.dart';
 
-// Screen 2: totals, certificate alerts and leave requests.
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
@@ -19,8 +19,6 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  // Open another screen, then rebuild when we come back,
-  // so changes made there (like checking in) show here too.
   Future<void> openScreen(Widget screen) async {
     await Navigator.push(
       context,
@@ -43,11 +41,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Row(
-          children: [
-            ErcLogo(size: 36),
-            SizedBox(width: 10),
-            Text('ERC Admin'),
-          ],
+          children: [ErcLogo(size: 36), SizedBox(width: 10), Text('ERC Admin')],
         ),
         actions: [
           IconButton(
@@ -71,7 +65,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
           const SizedBox(height: 16),
 
-          // The four summary cards, two per row
           Row(
             children: [
               Expanded(
@@ -114,31 +107,28 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ],
           ),
 
-          // ---------- Certification alerts ----------
           const SectionTitle(title: 'Certification alerts'),
           if (alerts.isEmpty)
             const Card(
               child: ListTile(
-                leading: Icon(Icons.check_circle_outline,
-                    color: AppColors.green),
+                leading: Icon(
+                  Icons.check_circle_outline,
+                  color: AppColors.green,
+                ),
                 title: Text('All certifications are valid'),
               ),
             )
           else
             Card(
               child: Column(
-                children: [
-                  for (final alert in alerts) buildAlertRow(alert),
-                ],
+                children: [for (final alert in alerts) buildAlertRow(alert)],
               ),
             ),
 
-          // ---------- Leave requests ----------
           SectionTitle(
             title: 'Leave requests (${AppData.pendingLeaveCount()} waiting)',
           ),
-          for (final request in AppData.leaveRequests)
-            buildLeaveCard(request),
+          for (final request in AppData.leaveRequests) buildLeaveCard(request),
 
           const SizedBox(height: 24),
           ElevatedButton.icon(
@@ -152,7 +142,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  // One alert: who, which certificate, and how urgent. Tap to open the profile.
   Widget buildAlertRow(CertAlert alert) {
     return ListTile(
       onTap: () => openScreen(ProfileScreen(paramedic: alert.paramedic)),
@@ -173,7 +162,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  // One leave request with Approve / Reject buttons while it is pending.
   Widget buildLeaveCard(LeaveRequest request) {
     final daysText = request.days == 1 ? '1 day' : '${request.days} days';
 
@@ -205,7 +193,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 style: const TextStyle(color: AppColors.textGrey),
               ),
 
-              // Buttons only while the request is still pending
               if (request.status == LeaveStatus.pending) ...[
                 const SizedBox(height: 12),
                 Row(

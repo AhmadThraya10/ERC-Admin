@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+
 import '../data/sample_data.dart';
 import '../theme.dart';
 import '../widgets/paramedic_card.dart';
 import 'profile_screen.dart';
 
-// Screen 3: all paramedics, with a search box and filter chips.
 class ParamedicsScreen extends StatefulWidget {
   const ParamedicsScreen({super.key});
 
@@ -18,17 +18,19 @@ class _ParamedicsScreenState extends State<ParamedicsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Recalculated on every rebuild, so typing or tapping a chip updates the list.
     final results = AppData.searchParamedics(searchText, selectedFilter);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Paramedics')),
       body: Column(
         children: [
-          // ---------- Search box ----------
           Padding(
             padding: const EdgeInsets.fromLTRB(
-                pagePadding, pagePadding, pagePadding, 8),
+              pagePadding,
+              pagePadding,
+              pagePadding,
+              8,
+            ),
             child: TextField(
               onChanged: (value) => setState(() => searchText = value),
               decoration: const InputDecoration(
@@ -38,7 +40,6 @@ class _ParamedicsScreenState extends State<ParamedicsScreen> {
             ),
           ),
 
-          // ---------- Filter chips (scroll sideways on small phones) ----------
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: pagePadding),
@@ -60,8 +61,7 @@ class _ParamedicsScreenState extends State<ParamedicsScreen> {
           ),
 
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-                pagePadding, 12, pagePadding, 4),
+            padding: const EdgeInsets.fromLTRB(pagePadding, 12, pagePadding, 4),
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
@@ -71,7 +71,6 @@ class _ParamedicsScreenState extends State<ParamedicsScreen> {
             ),
           ),
 
-          // ---------- The list ----------
           Expanded(
             child: results.isEmpty
                 ? buildEmptyMessage()
@@ -92,7 +91,6 @@ class _ParamedicsScreenState extends State<ParamedicsScreen> {
                                   ProfileScreen(paramedic: paramedic),
                             ),
                           );
-                          // Rebuild in case they were checked in or out.
                           if (mounted) setState(() {});
                         },
                       );
@@ -104,7 +102,6 @@ class _ParamedicsScreenState extends State<ParamedicsScreen> {
     );
   }
 
-  // Shown when no paramedic matches the search and filter.
   Widget buildEmptyMessage() {
     return const Center(
       child: Column(

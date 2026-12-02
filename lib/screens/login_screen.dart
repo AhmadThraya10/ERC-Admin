@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+
 import '../data/sample_data.dart';
 import '../theme.dart';
 import '../widgets/erc_logo.dart';
 import '../widgets/status_badge.dart';
 import 'dashboard_screen.dart';
 
-// Screen 1: demo login with one hardcoded account (see AppData).
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -14,12 +14,11 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  // Controllers let us read what the user typed.
   final usernameController = TextEditingController();
   final passwordController = TextEditingController();
 
   bool hidePassword = true;
-  String? errorMessage; // null = no error shown
+  String? errorMessage;
 
   @override
   void dispose() {
@@ -38,7 +37,6 @@ class _LoginScreenState extends State<LoginScreen> {
     }
 
     if (AppData.checkLogin(username, password)) {
-      // pushReplacement: the back button won't return to the login screen.
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => const DashboardScreen()),
@@ -73,7 +71,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: TextStyle(fontSize: 14, color: AppColors.textGrey),
                 ),
                 const SizedBox(height: 16),
-                // Real ERC figures, from the Lebanese Succour Association website
                 const Wrap(
                   alignment: WrapAlignment.center,
                   spacing: 8,
@@ -81,12 +78,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     StatusBadge(label: '400 members', color: AppColors.red),
                     StatusBadge(label: '46 vehicles', color: AppColors.red),
-                    StatusBadge(label: '16,000+ missions a year', color: AppColors.red),
+                    StatusBadge(
+                      label: '16,000+ missions a year',
+                      color: AppColors.red,
+                    ),
                   ],
                 ),
                 const SizedBox(height: 32),
 
-                // The form card
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(20),
@@ -117,15 +116,16 @@ class _LoginScreenState extends State<LoginScreen> {
                         TextField(
                           controller: passwordController,
                           obscureText: hidePassword,
-                          onSubmitted: (_) => login(), // Enter key logs in
+                          onSubmitted: (_) => login(),
                           decoration: InputDecoration(
                             labelText: 'Password',
                             prefixIcon: const Icon(Icons.lock_outline),
-                            // Eye button to show or hide the password
                             suffixIcon: IconButton(
-                              icon: Icon(hidePassword
-                                  ? Icons.visibility_outlined
-                                  : Icons.visibility_off_outlined),
+                              icon: Icon(
+                                hidePassword
+                                    ? Icons.visibility_outlined
+                                    : Icons.visibility_off_outlined,
+                              ),
                               onPressed: () {
                                 setState(() => hidePassword = !hidePassword);
                               },
@@ -133,13 +133,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
 
-                        // Error message, only when there is one
                         if (errorMessage != null) ...[
                           const SizedBox(height: 14),
                           Row(
                             children: [
-                              const Icon(Icons.error_outline,
-                                  color: AppColors.red, size: 18),
+                              const Icon(
+                                Icons.error_outline,
+                                color: AppColors.red,
+                                size: 18,
+                              ),
                               const SizedBox(width: 6),
                               Expanded(
                                 child: Text(

@@ -1,27 +1,29 @@
-// The data classes of the app: Paramedic, Certification and LeaveRequest.
-
-// The two ranks a paramedic can have.
 const String rankParamedic = 'Paramedic';
 const String rankAssistant = 'Assistant Paramedic';
 
-// A certificate is valid, expires within 30 days, or has expired.
 enum CertStatus { valid, expiringSoon, expired }
 
-// A leave request waits for the admin, then gets approved or rejected.
 enum LeaveStatus { pending, approved, rejected }
 
-// Short month names, used by formatDate.
 const List<String> monthNames = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
 ];
 
-// Turns a date into text like "12 Dec 2026".
 String formatDate(DateTime date) {
   return '${date.day} ${monthNames[date.month - 1]} ${date.year}';
 }
 
-// Today's date with the time set to midnight.
 DateTime today() {
   final now = DateTime.now();
   return DateTime(now.year, now.month, now.day);
@@ -33,9 +35,6 @@ class Certification {
 
   Certification({required this.name, required this.expiryDate});
 
-  // Number of days until the certificate expires.
-  // A negative number means it has already expired.
-  // (We divide hours by 24 and round, so daylight saving can't make it off by one.)
   int get daysLeft {
     return (expiryDate.difference(today()).inHours / 24).round();
   }
@@ -50,7 +49,6 @@ class Certification {
     }
   }
 
-  // A short sentence shown under the certificate name.
   String get statusText {
     if (daysLeft < 0) {
       return 'Expired ${-daysLeft} days ago';
@@ -69,15 +67,15 @@ class Paramedic {
   final String name;
   final int age;
   final String bloodType;
-  final String rank; // rankParamedic or rankAssistant
+  final String rank;
   final String centre;
   final String ambulance;
   final String phone;
   final String emergencyContact;
-  final List<int> shiftDays; // 1 = Monday ... 7 = Sunday
+  final List<int> shiftDays;
   final List<Certification> certifications;
   final int missionsThisMonth;
-  bool isOnDuty; // not final: it changes when the admin checks them in or out
+  bool isOnDuty;
 
   Paramedic({
     required this.id,
@@ -97,8 +95,6 @@ class Paramedic {
 
   bool get isAssistant => rank == rankAssistant;
 
-  // First letter of the first and last name, e.g. "Ahmad Thraya" -> "AT".
-  // "Al-" is skipped, so "Assem Al-Mograbi" -> "AM".
   String get initials {
     final parts = name.split(' ');
     final lastName = parts.last.replaceFirst('Al-', '');
@@ -111,7 +107,7 @@ class LeaveRequest {
   final DateTime date;
   final int days;
   final String reason;
-  LeaveStatus status; // not final: the admin changes it
+  LeaveStatus status;
 
   LeaveRequest({
     required this.paramedic,
@@ -122,7 +118,6 @@ class LeaveRequest {
   });
 }
 
-// One line in the dashboard alerts: which paramedic and which certificate.
 class CertAlert {
   final Paramedic paramedic;
   final Certification certification;

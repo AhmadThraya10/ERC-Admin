@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 
-// All the colors used in the app, kept in one place
-// so every screen looks the same.
 class AppColors {
-  static const Color red = Color(0xFFC8102E); // ERC red (accent)
-  static const Color background = Color(0xFFF5F6F8); // light grey page
+  static const Color red = Color(0xFFC8102E);
+  static const Color background = Color(0xFFF5F6F8);
   static const Color border = Color(0xFFE3E5E8);
   static const Color textDark = Color(0xFF1F2328);
   static const Color textGrey = Color(0xFF6B7280);
@@ -13,17 +11,14 @@ class AppColors {
   static const Color grey = Color(0xFF9AA0A6);
 }
 
-// Space around the content of every screen.
 const double pagePadding = 16;
 
-// Rounded corners used by cards, fields and buttons.
 const double cornerRadius = 14;
 
-// The theme of the whole app. main.dart passes it to MaterialApp.
 ThemeData buildAppTheme() {
   return ThemeData(
     useMaterial3: true,
-    fontFamily: 'Roboto', // Android's standard font
+    fontFamily: 'Roboto',
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.red,
       primary: AppColors.red,
@@ -31,7 +26,6 @@ ThemeData buildAppTheme() {
     ),
     scaffoldBackgroundColor: AppColors.background,
 
-    // White top bar with dark text.
     appBarTheme: const AppBarTheme(
       backgroundColor: Colors.white,
       foregroundColor: AppColors.textDark,
@@ -45,7 +39,6 @@ ThemeData buildAppTheme() {
       ),
     ),
 
-    // White cards with a thin grey border instead of a shadow.
     cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 0,
@@ -56,7 +49,6 @@ ThemeData buildAppTheme() {
       ),
     ),
 
-    // Text fields: white, rounded, red border when selected.
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: Colors.white,
@@ -75,16 +67,13 @@ ThemeData buildAppTheme() {
       ),
     ),
 
-    // Main buttons: full width, red, rounded.
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.red,
         foregroundColor: Colors.white,
         minimumSize: const Size.fromHeight(50),
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         textStyle: const TextStyle(
           fontFamily: 'Roboto',
           fontSize: 16,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../data/sample_data.dart';
 import '../models/paramedic.dart';
 import '../theme.dart';
@@ -7,7 +8,6 @@ import '../widgets/section_title.dart';
 import '../widgets/stat_card.dart';
 import '../widgets/status_badge.dart';
 
-// Screen 4: everything about one paramedic, plus the Check in / out button.
 class ProfileScreen extends StatefulWidget {
   final Paramedic paramedic;
 
@@ -18,7 +18,6 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  // Letters shown in the 7 day circles, Monday first.
   static const List<String> dayLetters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
   void toggleDuty() {
@@ -34,7 +33,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final p = widget.paramedic; // short name, used a lot below
+    final p = widget.paramedic;
     final leaves = AppData.leaveRequestsFor(p);
 
     return Scaffold(
@@ -45,7 +44,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
           buildHeader(p),
           const SizedBox(height: 12),
 
-          // Missions and shifts per week
           Row(
             children: [
               Expanded(
@@ -66,23 +64,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ],
           ),
 
-          // ---------- Details ----------
           const SectionTitle(title: 'Details'),
           Card(
             child: Column(
               children: [
                 buildInfoRow(Icons.cake_outlined, 'Age', '${p.age} years'),
-                buildInfoRow(Icons.bloodtype_outlined, 'Blood type', p.bloodType),
+                buildInfoRow(
+                  Icons.bloodtype_outlined,
+                  'Blood type',
+                  p.bloodType,
+                ),
                 buildInfoRow(Icons.location_on_outlined, 'Centre', p.centre),
-                buildInfoRow(Icons.airport_shuttle_outlined, 'Ambulance', p.ambulance),
+                buildInfoRow(
+                  Icons.airport_shuttle_outlined,
+                  'Ambulance',
+                  p.ambulance,
+                ),
                 buildInfoRow(Icons.phone_outlined, 'Phone', p.phone),
-                buildInfoRow(Icons.contact_emergency_outlined,
-                    'Emergency', p.emergencyContact),
+                buildInfoRow(
+                  Icons.contact_emergency_outlined,
+                  'Emergency',
+                  p.emergencyContact,
+                ),
               ],
             ),
           ),
 
-          // ---------- Shift days ----------
           const SectionTitle(title: 'Shift days'),
           Card(
             child: Padding(
@@ -90,7 +97,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  // weekday 1 = Monday ... 7 = Sunday, same as DateTime.weekday
                   for (int weekday = 1; weekday <= 7; weekday++)
                     buildDayCircle(
                       dayLetters[weekday - 1],
@@ -101,7 +107,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
 
-          // ---------- Certifications ----------
           const SectionTitle(title: 'Certifications'),
           Card(
             child: Column(
@@ -117,7 +122,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
 
-          // ---------- Leave requests (only if this person has any) ----------
           if (leaves.isNotEmpty) ...[
             const SectionTitle(title: 'Leave requests'),
             Card(
@@ -138,14 +142,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ],
       ),
 
-      // The Check in / Check out button stays at the bottom of the screen.
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(pagePadding),
           child: ElevatedButton.icon(
             onPressed: toggleDuty,
             style: ElevatedButton.styleFrom(
-              // Red to check in, dark grey to check out
               backgroundColor: p.isOnDuty ? AppColors.textDark : AppColors.red,
             ),
             icon: Icon(p.isOnDuty ? Icons.logout : Icons.login),
@@ -156,7 +158,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // Top card: initials, name, rank and duty status.
   Widget buildHeader(Paramedic p) {
     return Card(
       child: Padding(
@@ -192,7 +193,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // One line in the Details card: icon, label on the left, value on the right.
   Widget buildInfoRow(IconData icon, String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -214,7 +214,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // A day circle: filled red on working days, grey outline otherwise.
   Widget buildDayCircle(String letter, bool isWorking) {
     return Container(
       width: 38,
@@ -223,9 +222,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       decoration: BoxDecoration(
         color: isWorking ? AppColors.red : Colors.white,
         shape: BoxShape.circle,
-        border: Border.all(
-          color: isWorking ? AppColors.red : AppColors.border,
-        ),
+        border: Border.all(color: isWorking ? AppColors.red : AppColors.border),
       ),
       child: Text(
         letter,

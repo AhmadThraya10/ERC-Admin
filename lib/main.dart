@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'screens/login_screen.dart';
 import 'theme.dart';
 
@@ -15,7 +16,7 @@ class ErcAdminApp extends StatelessWidget {
       title: 'ERC Admin',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
-      home: const LoginScreen(), // the app always starts at the login screen
+      home: const LoginScreen(),
     );
   }
 }

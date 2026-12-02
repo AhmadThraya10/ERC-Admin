@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../theme.dart';
 
-// A light red circle with the person's initials, used instead of a photo.
 class InitialsAvatar extends StatelessWidget {
   final String text;
   final double radius;
