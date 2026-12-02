@@ -275,22 +275,19 @@ class AppData {
     'On duty',
   ];
 
-  // SEARCH 1: the search logic starts here
   static List<Paramedic> searchParamedics(String query, String filter) {
     final text = query.trim().toLowerCase();
     return paramedics.where((p) {
-      // SEARCH 2: name or centre has the text
       final matchesText =
           p.name.toLowerCase().contains(text) ||
           p.centre.toLowerCase().contains(text);
 
-      // SEARCH 3: filter chip check
       bool matchesFilter = true;
       if (filter == 'Paramedic') matchesFilter = !p.isAssistant;
       if (filter == 'Assistant') matchesFilter = p.isAssistant;
       if (filter == 'On duty') matchesFilter = p.isOnDuty;
 
-      return matchesText && matchesFilter;  // SEARCH 4: keep if both match
+      return matchesText && matchesFilter;
     }).toList();
   }
 

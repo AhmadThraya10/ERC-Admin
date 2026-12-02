@@ -21,7 +21,7 @@ class _ParamedicsScreenState extends State<ParamedicsScreen> {
     final results = AppData.searchParamedics(
       searchText,
       selectedFilter,
-    ); // SEARCH: calls the search in sample_data.dart
+    );
 
     return Scaffold(
       appBar: AppBar(title: const Text('Paramedics')),
@@ -37,7 +37,7 @@ class _ParamedicsScreenState extends State<ParamedicsScreen> {
             child: TextField(
               onChanged: (value) => setState(
                 () => searchText = value,
-              ), // SEARCH: typing updates the list
+              ),
               decoration: const InputDecoration(
                 hintText: 'Search by name or centre',
                 prefixIcon: Icon(Icons.search),
@@ -59,7 +59,7 @@ class _ParamedicsScreenState extends State<ParamedicsScreen> {
                       onSelected: (_) {
                         setState(
                           () => selectedFilter = filter,
-                        ); // SEARCH: chip tapped
+                        );
                       },
                     ),
                   ),
